@@ -17,17 +17,18 @@ body{
   min-height:100vh;
   display:grid;
   place-items:center;
+  overflow:hidden;
 }
 
 main{
   width:min(1200px,96vw);
-  min-height:min(675px,90vh);
+  height:min(675px,94vh);
   aspect-ratio:16/9;
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:30px;
+  gap:20px;
   align-items:center;
-  padding:5%;
+  padding:3%;
 }
 
 .clock{
@@ -36,30 +37,34 @@ main{
   align-items:center;
   justify-content:center;
   text-align:center;
-  width:100%;
-  height:100%;
+  min-width:0;
 }
 
 .time{
-  font-size:clamp(48px,8vw,110px);
+  font-size:clamp(42px,7vw,100px);
   font-weight:300;
   letter-spacing:2px;
   font-variant-numeric:tabular-nums;
+  white-space:nowrap;
 }
 
 .date{
-  font-size:clamp(15px,2vw,24px);
-  color:#aaa;
-  margin-top:15px;
+  font-size:clamp(14px,1.8vw,22px);
+  color:#999;
+  margin-top:12px;
 }
 
 .music{
   text-align:center;
   min-width:0;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
 }
 
 .cover{
-  width:min(260px,65%);
+  width:clamp(110px,18vw,190px);
   aspect-ratio:1;
   object-fit:cover;
   border-radius:12px;
@@ -67,132 +72,232 @@ main{
 }
 
 .track{
-  font-size:clamp(19px,2.5vw,28px);
+  width:100%;
+  font-size:clamp(17px,2vw,24px);
   font-weight:bold;
-  margin:18px 0 6px;
-  overflow-wrap:anywhere;
+  margin:10px 0 4px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
 }
 
 .artist{
-  color:#aaa;
-  font-size:16px;
+  color:#999;
+  font-size:14px;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
 }
 
 .progress{
   width:85%;
-  margin:24px auto 8px;
+  margin:14px auto 5px;
   accent-color:white;
+  cursor:pointer;
 }
 
 .times{
   width:85%;
-  margin:auto;
   display:flex;
   justify-content:space-between;
-  color:#888;
-  font-size:12px;
+  color:#777;
+  font-size:11px;
 }
 
 button{
-  background:white;
-  color:black;
-  border:0;
-  border-radius:30px;
-  padding:12px 25px;
-  font-size:15px;
   cursor:pointer;
-  margin-top:22px;
+  border:0;
 }
 
 button:disabled{
-  opacity:.35;
+  opacity:.3;
   cursor:not-allowed;
 }
 
-.status{
-  color:#888;
-  font-size:13px;
-  margin-top:14px;
-}
-
-/* Spotify 播放控制 */
+/* 播放控制 */
 .player-controls{
   display:flex;
   justify-content:center;
   align-items:center;
-  gap:22px;
-  margin-top:14px;
+  gap:25px;
+  margin:12px auto 5px;
 }
 
 .player-controls button{
-  width:48px;
-  height:48px;
-  border-radius:50%;
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
   padding:0;
   margin:0;
+  border-radius:50%;
+  background:transparent;
+  color:#aaa;
+  transition:background .2s,color .2s;
+}
+
+.player-controls button:hover:not(:disabled){
   background:#222;
   color:white;
-  border:1px solid #444;
-  font-size:21px;
 }
 
-.player-controls button.main-control{
-  width:60px;
-  height:60px;
+.player-controls svg{
+  width:23px;
+  height:23px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.player-controls .main-control{
+  width:48px;
+  height:48px;
   background:white;
   color:black;
-  font-size:25px;
 }
 
+.player-controls .main-control:hover:not(:disabled){
+  background:#ddd;
+  color:black;
+}
+
+.player-controls .main-control svg{
+  width:22px;
+  height:22px;
+  fill:currentColor;
+  stroke:none;
+}
+
+/* 音量 */
 .volume-control{
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:12px;
-  width:75%;
-  margin:18px auto 4px;
-  color:#aaa;
+  gap:10px;
+  width:65%;
+  margin:7px auto;
+  color:#999;
+}
+
+.volume-control svg{
+  width:17px;
+  height:17px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
 
 .volume-control input{
   flex:1;
   min-width:0;
   accent-color:white;
+  cursor:pointer;
 }
 
-.volume-control span{
-  font-size:17px;
+.volume-value{
+  font-size:12px;
+  min-width:30px;
+  text-align:right;
+  color:#888;
 }
 
-/* 畫面方向按鈕 */
+#login{
+  background:#222;
+  color:white;
+  border:1px solid #444;
+  border-radius:25px;
+  padding:9px 19px;
+  font-size:13px;
+  margin-top:9px;
+}
+
+#login:hover{
+  background:#333;
+}
+
+.status{
+  color:#777;
+  font-size:12px;
+  margin-top:8px;
+  min-height:16px;
+}
+
+/* 方向按鈕 */
 #orientationToggle{
   position:fixed;
-  top:15px;
-  right:15px;
+  top:12px;
+  right:12px;
   z-index:100;
   background:#222;
   color:white;
-  border:1px solid #555;
+  border:1px solid #444;
   border-radius:25px;
-  padding:10px 16px;
-  font-size:13px;
+  padding:9px 14px;
+  font-size:12px;
   margin:0;
 }
 
-@media(max-width:650px){
+/* 矮螢幕 */
+@media(max-height:650px) and (min-width:651px){
   main{
-    aspect-ratio:auto;
-    min-height:100vh;
-    grid-template-columns:1fr;
-    gap:35px;
-    padding:35px 15px;
+    height:96vh;
+    padding:2%;
+    gap:10px;
   }
 
-  .clock{padding:25px 0}
-  .cover{width:min(220px,60%)}
+  .cover{
+    width:clamp(95px,15vh,145px);
+  }
+
+  .track{margin:6px 0 3px}
+  .progress{margin:8px auto 3px}
+  .player-controls{margin:5px auto}
+  .volume-control{margin:3px auto}
+  #login{margin-top:5px}
+  .status{margin-top:4px}
 }
 
+/* 手機預設直向 */
 @media(max-width:650px){
+  body{
+    overflow:auto;
+  }
+
+  main{
+    width:100%;
+    height:auto;
+    min-height:100vh;
+    aspect-ratio:auto;
+    grid-template-columns:1fr;
+    gap:22px;
+    padding:65px 18px 25px;
+  }
+
+  .time{
+    font-size:clamp(45px,12vw,75px);
+  }
+
+  .date{font-size:16px}
+
+  .cover{
+    width:min(190px,48vw);
+  }
+
+  .track{font-size:21px}
+}
+
+/* 手機方向鎖定 */
+@media(max-width:650px){
+  body.mode-landscape,
+  body.mode-portrait{
+    overflow:hidden;
+  }
+
   body.mode-landscape main,
   body.mode-portrait main{
     position:fixed;
@@ -202,12 +307,15 @@ button:disabled{
     height:100vh;
     min-height:0;
     max-width:none;
-    aspect-ratio:auto;
-    padding:5%;
-    gap:15px;
+    padding:35px 5%;
+    gap:10px;
   }
 
-  body.mode-landscape main,
+  body.mode-landscape main{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:none;
+  }
+
   body.mode-portrait main{
     grid-template-columns:1fr;
     grid-template-rows:1fr 1fr;
@@ -227,14 +335,10 @@ button:disabled{
 @media(max-width:650px) and (orientation:landscape){
   body.mode-landscape main{
     transform:translate(-50%,-50%);
-    grid-template-columns:1fr 1fr;
-    grid-template-rows:none;
   }
 
   body.mode-portrait main{
     transform:translate(-50%,-50%) rotate(90deg);
-    grid-template-columns:1fr 1fr;
-    grid-template-rows:none;
   }
 }
 </style>
@@ -244,13 +348,11 @@ button:disabled{
 
 <main>
 
-  <!-- 左側時鐘 -->
   <section class="clock">
     <div class="time" id="time">00:00:00</div>
     <div class="date" id="date"></div>
   </section>
 
-  <!-- 右側 Spotify -->
   <section class="music">
 
     <img class="cover" id="cover" alt="專輯封面">
@@ -258,40 +360,49 @@ button:disabled{
     <div class="track" id="track">Music Clock</div>
     <div class="artist" id="artist">登入 Spotify 查看播放資訊</div>
 
-    <input
-      class="progress"
-      id="progress"
-      type="range"
-      min="0"
-      max="1000"
-      value="0"
-      disabled
-    >
+    <input class="progress" id="progress"
+      type="range" min="0" max="1000" value="0" disabled>
 
     <div class="times">
       <span id="elapsed">0:00</span>
       <span id="duration">0:00</span>
     </div>
 
-    <!-- 播放控制 -->
     <div class="player-controls">
-      <button id="previous" type="button" title="上一首">⏮</button>
-      <button id="playPause" class="main-control" type="button" title="播放／暫停">▶</button>
-      <button id="next" type="button" title="下一首">⏭</button>
+
+      <button id="previous" type="button" title="上一首" disabled>
+        <svg viewBox="0 0 24 24">
+          <path d="M19 20L9 12l10-8v16Z"/>
+          <path d="M5 19V5"/>
+        </svg>
+      </button>
+
+      <button id="playPause" class="main-control"
+        type="button" title="播放／暫停" disabled>
+        <svg viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7-11-7Z"/>
+        </svg>
+      </button>
+
+      <button id="next" type="button" title="下一首" disabled>
+        <svg viewBox="0 0 24 24">
+          <path d="m5 4 10 8-10 8V4Z"/>
+          <path d="M19 5v14"/>
+        </svg>
+      </button>
+
     </div>
 
-    <!-- 音量控制 -->
     <div class="volume-control">
-      <span>🔉</span>
-      <input
-        id="volume"
-        type="range"
-        min="0"
-        max="100"
-        value="50"
-        disabled
-      >
-      <span>🔊</span>
+      <svg viewBox="0 0 24 24">
+        <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
+        <path d="M15 9a5 5 0 0 1 0 6"/>
+      </svg>
+
+      <input id="volume" type="range"
+        min="0" max="100" value="50" disabled>
+
+      <span class="volume-value" id="volumeValue">50%</span>
     </div>
 
     <button id="login" type="button">使用 Spotify 登入</button>
@@ -304,7 +415,6 @@ button:disabled{
 <button id="orientationToggle" type="button">畫面：自動</button>
 
 <script>
-/* Spotify 設定 */
 const CLIENT_ID = "33be29e2a0f54ba58fdbbe796b797582";
 
 const REDIRECT_URI =
@@ -338,7 +448,14 @@ function updateClock(){
 updateClock();
 setInterval(updateClock,1000);
 
-/* PKCE 登入 */
+/* 圖示 */
+function playIcon(isPlaying){
+  $("playPause").innerHTML = isPlaying
+    ? '<svg viewBox="0 0 24 24"><path d="M8 5h3v14H8zM15 5h3v14h-3z"/></svg>'
+    : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7-11-7Z"/></svg>';
+}
+
+/* PKCE */
 function base64url(bytes){
   return btoa(String.fromCharCode(...bytes))
     .replace(/\+/g,"-")
@@ -358,6 +475,7 @@ async function challengeFrom(verifier){
   return base64url(new Uint8Array(digest));
 }
 
+/* 登入 */
 async function login(){
   try{
     const verifier = randomString();
@@ -380,12 +498,13 @@ async function login(){
 
     location.href =
       "https://accounts.spotify.com/authorize?"+params;
+
   }catch(error){
     showError(error);
   }
 }
 
-/* 取得授權 Token */
+/* Token */
 async function exchangeCode(code){
   const verifier =
     sessionStorage.getItem("pkce_verifier");
@@ -400,22 +519,18 @@ async function exchangeCode(code){
     throw new Error("授權驗證失敗，請重新登入");
   }
 
-  const body = new URLSearchParams({
-    client_id:CLIENT_ID,
-    grant_type:"authorization_code",
-    code,
-    redirect_uri:REDIRECT_URI,
-    code_verifier:verifier
-  });
-
   const response = await fetch(
     "https://accounts.spotify.com/api/token",
     {
       method:"POST",
-      headers:{
-        "Content-Type":"application/x-www-form-urlencoded"
-      },
-      body
+      headers:{"Content-Type":"application/x-www-form-urlencoded"},
+      body:new URLSearchParams({
+        client_id:CLIENT_ID,
+        grant_type:"authorization_code",
+        code,
+        redirect_uri:REDIRECT_URI,
+        code_verifier:verifier
+      })
     }
   );
 
@@ -447,18 +562,14 @@ function saveTokens(data){
 }
 
 async function getToken(){
-  const token =
-    sessionStorage.getItem("access_token");
-
-  const expiry =
-    Number(sessionStorage.getItem("expires_at")||0);
+  const token = sessionStorage.getItem("access_token");
+  const expiry = Number(sessionStorage.getItem("expires_at")||0);
 
   if(token && Date.now()<expiry-60000){
     return token;
   }
 
-  const refresh =
-    sessionStorage.getItem("refresh_token");
+  const refresh = sessionStorage.getItem("refresh_token");
 
   if(!refresh) return null;
 
@@ -466,9 +577,7 @@ async function getToken(){
     "https://accounts.spotify.com/api/token",
     {
       method:"POST",
-      headers:{
-        "Content-Type":"application/x-www-form-urlencoded"
-      },
+      headers:{"Content-Type":"application/x-www-form-urlencoded"},
       body:new URLSearchParams({
         client_id:CLIENT_ID,
         grant_type:"refresh_token",
@@ -487,15 +596,14 @@ async function getToken(){
   return data.access_token;
 }
 
-/* 時間格式 */
+/* 時間 */
 function formatTime(ms){
   const seconds = Math.floor((ms||0)/1000);
-
   return Math.floor(seconds/60)+":"+
     String(seconds%60).padStart(2,"0");
 }
 
-/* 讀取目前播放狀態 */
+/* 讀取播放狀態 */
 async function getPlaying(){
   const token = await getToken();
 
@@ -507,9 +615,7 @@ async function getPlaying(){
   const response = await fetch(
     "https://api.spotify.com/v1/me/player",
     {
-      headers:{
-        Authorization:"Bearer "+token
-      }
+      headers:{Authorization:"Bearer "+token}
     }
   );
 
@@ -524,7 +630,8 @@ async function getPlaying(){
     $("progress").value=0;
     $("elapsed").textContent="0:00";
     $("duration").textContent="0:00";
-    $("playPause").textContent="▶";
+
+    playIcon(false);
 
     $("volume").disabled=true;
     $("previous").disabled=true;
@@ -536,6 +643,10 @@ async function getPlaying(){
 
   if(response.status===401){
     throw new Error("登入已過期，請重新登入");
+  }
+
+  if(response.status===403){
+    throw new Error("Spotify 拒絕讀取播放狀態");
   }
 
   if(!response.ok){
@@ -554,26 +665,20 @@ async function getPlaying(){
   }
 
   $("track").textContent=song.name;
-
-  $("artist").textContent =
+  $("artist").textContent=
     song.artists.map(a=>a.name).join("、");
 
-  $("cover").src =
-    song.album.images?.[0]?.url || "";
+  $("cover").src=song.album.images?.[0]?.url || "";
 
   $("progress").value =
     song.duration_ms
       ? data.progress_ms/song.duration_ms*1000
       : 0;
 
-  $("elapsed").textContent =
-    formatTime(data.progress_ms);
+  $("elapsed").textContent=formatTime(data.progress_ms);
+  $("duration").textContent=formatTime(song.duration_ms);
 
-  $("duration").textContent =
-    formatTime(song.duration_ms);
-
-  $("playPause").textContent =
-    data.is_playing ? "Ⅱ" : "▶";
+  playIcon(data.is_playing);
 
   const hasDevice = !!data.device;
 
@@ -588,13 +693,14 @@ async function getPlaying(){
 
   if(canSetVolume && data.device.volume_percent!==null){
     $("volume").value=data.device.volume_percent;
+    $("volumeValue").textContent=data.device.volume_percent+"%";
   }
 
   $("status").textContent =
     data.is_playing ? "正在播放" : "目前暫停中";
 }
 
-/* Spotify 播放控制 */
+/* 播放控制 */
 async function spotifyCommand(endpoint,method="POST"){
   const token = await getToken();
 
@@ -606,9 +712,7 @@ async function spotifyCommand(endpoint,method="POST"){
     "https://api.spotify.com/v1/me/player/"+endpoint,
     {
       method,
-      headers:{
-        Authorization:"Bearer "+token
-      }
+      headers:{Authorization:"Bearer "+token}
     }
   );
 
@@ -617,7 +721,7 @@ async function spotifyCommand(endpoint,method="POST"){
   }
 
   if(response.status===403){
-    throw new Error("Spotify 不允許這項控制，請確認 Premium 與帳號權限");
+    throw new Error("Spotify 不允許這項操作，請確認 Premium 與帳號權限");
   }
 
   if(response.status===404){
@@ -632,9 +736,7 @@ async function spotifyCommand(endpoint,method="POST"){
     throw new Error("Spotify 控制失敗："+response.status);
   }
 
-  setTimeout(()=>{
-    getPlaying().catch(showError);
-  },800);
+  setTimeout(()=>getPlaying().catch(showError),800);
 }
 
 /* 上一首 */
@@ -664,8 +766,11 @@ $("playPause").addEventListener("click",async()=>{
   }
 });
 
-/* 音量調整 */
+/* 音量 */
 $("volume").addEventListener("input",()=>{
+  const volume=$("volume").value;
+  $("volumeValue").textContent=volume+"%";
+
   clearTimeout(volumeTimer);
 
   volumeTimer=setTimeout(async()=>{
@@ -676,20 +781,16 @@ $("volume").addEventListener("input",()=>{
         throw new Error("請先登入 Spotify");
       }
 
-      const volume=$("volume").value;
-
       const response=await fetch(
         "https://api.spotify.com/v1/me/player/volume?volume_percent="+volume,
         {
           method:"PUT",
-          headers:{
-            Authorization:"Bearer "+token
-          }
+          headers:{Authorization:"Bearer "+token}
         }
       );
 
       if(response.status===403){
-        throw new Error("Spotify 不允許調整音量，請確認帳號權限");
+        throw new Error("Spotify 不允許調整音量");
       }
 
       if(response.status===404){
@@ -709,13 +810,13 @@ $("volume").addEventListener("input",()=>{
     }catch(error){
       showError(error);
     }
-  },350);
+  },400);
 });
 
-/* 方向鎖定 */
-const modes = ["auto","landscape","portrait"];
+/* 畫面方向 */
+const modes=["auto","landscape","portrait"];
 
-const labels = {
+const labels={
   auto:"畫面：自動",
   landscape:"畫面：橫向鎖定",
   portrait:"畫面：直向鎖定"
@@ -724,35 +825,29 @@ const labels = {
 let orientationMode="auto";
 
 $("orientationToggle").addEventListener("click",()=>{
-  const next =
-    (modes.indexOf(orientationMode)+1)%modes.length;
-
+  const next=(modes.indexOf(orientationMode)+1)%modes.length;
   orientationMode=modes[next];
 
   document.body.classList.remove(
-    "mode-landscape",
-    "mode-portrait"
+    "mode-landscape","mode-portrait"
   );
 
   if(orientationMode!=="auto"){
     document.body.classList.add("mode-"+orientationMode);
   }
 
-  $("orientationToggle").textContent=
-    labels[orientationMode];
+  $("orientationToggle").textContent=labels[orientationMode];
 });
 
-/* 錯誤訊息 */
+/* 錯誤 */
 function showError(error){
-  $("status").textContent =
-    error.message || "發生錯誤";
+  $("status").textContent=error.message || "發生錯誤";
 }
 
 /* 啟動 */
 async function start(){
   try{
-    const params = new URLSearchParams(location.search);
-
+    const params=new URLSearchParams(location.search);
     const code=params.get("code");
 
     if(params.get("error")){
@@ -784,7 +879,7 @@ async function start(){
 $("login").addEventListener("click",login);
 
 start();
-
 </script>
+
 </body>
 </html>
