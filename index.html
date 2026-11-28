@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Clock</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+main {
+  width: min(100vw, 177.7778vh);
+  height: min(100vh, 56.25vw);
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 18px;
+}
+#clock {
+  font-size: clamp(50px, 10vw, 160px);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+#date { font-size: clamp(18px, 3vw, 40px); }
+#day { color: #888; letter-spacing: 5px; }
+@media(max-width:700px) {
+  main { width:100vw; height:100dvh; }
+  #clock { font-size:13vw; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div id="clock">00:00:00</div>
+  <div id="date"></div>
+  <div id="day"></div>
+</main>
+<script>
+function update() {
+  const d = new Date();
+  const p = n => String(n).padStart(2,'0');
+  clock.textContent =
+    `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  date.textContent =
+    `${d.getFullYear()} 年 ${p(d.getMonth()+1)} 月 ${p(d.getDate())} 日`;
+  day.textContent =
+    ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY',
+     'THURSDAY','FRIDAY','SATURDAY'][d.getDay()];
+}
+update();
+setInterval(update,1000);
+</script>
+</body>
+</html>
