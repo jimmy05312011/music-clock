@@ -53,6 +53,70 @@ button{
   .clock{padding:25px 0}
   .cover{width:min(220px,60%)}
 }
+  #orientationToggle{
+  position:fixed;
+  top:15px;
+  right:15px;
+  z-index:100;
+  background:#222;
+  color:white;
+  border:1px solid #555;
+  border-radius:25px;
+  padding:10px 16px;
+  font-size:13px;
+}
+
+@media(max-width:650px){
+  body.mode-landscape main,
+  body.mode-portrait main{
+    position:fixed;
+    top:50%;
+    left:50%;
+    width:100vw;
+    height:100vh;
+    min-height:0;
+    max-width:none;
+    aspect-ratio:auto;
+    padding:5%;
+    gap:15px;
+  }
+
+  body.mode-landscape main{
+    grid-template-columns:1fr;
+    grid-template-rows:1fr 1fr;
+  }
+
+  body.mode-portrait main{
+    grid-template-columns:1fr;
+    grid-template-rows:1fr 1fr;
+  }
+}
+
+@media(max-width:650px) and (orientation:portrait){
+  body.mode-landscape main{
+    transform:translate(-50%,-50%) rotate(90deg);
+  }
+}
+
+@media(max-width:650px) and (orientation:landscape){
+  body.mode-landscape main{
+    transform:translate(-50%,-50%);
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:none;
+  }
+
+  body.mode-portrait main{
+    transform:translate(-50%,-50%) rotate(90deg);
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:none;
+  }
+}
+
+@media(max-width:650px) and (orientation:portrait){
+  body.mode-portrait main{
+    transform:translate(-50%,-50%);
+  }
+}
 </style>
 </head>
 <body>
@@ -74,8 +138,8 @@ button{
     <button id="login">使用 Spotify 登入</button>
     <div class="status" id="status">尚未連接 Spotify</div>
   </section>
-  <button id="orientationToggle">畫面：自動</button>
 </main>
+  <button id="orientationToggle">畫面：自動</button>
 
 <script>
 const CLIENT_ID = "33be29e2a0f54ba58fdbbe796b797582";
@@ -256,6 +320,27 @@ function showError(error){
 }
 $("login").addEventListener("click",login);
 start();
+  const modes = ["auto","landscape","portrait"];
+const labels = {
+  auto:"畫面：自動",
+  landscape:"畫面：橫向鎖定",
+  portrait:"畫面：直向鎖定"
+};
+
+let orientationMode = "auto";
+
+$("orientationToggle").addEventListener("click",()=>{
+  const next = (modes.indexOf(orientationMode)+1)%modes.length;
+  orientationMode = modes[next];
+
+  document.body.classList.remove("mode-landscape","mode-portrait");
+
+  if(orientationMode !== "auto"){
+    document.body.classList.add("mode-"+orientationMode);
+  }
+
+  $("orientationToggle").textContent=labels[orientationMode];
+});
 </script>
 </body>
 </html>
